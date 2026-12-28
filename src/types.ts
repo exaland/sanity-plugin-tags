@@ -29,12 +29,7 @@ export interface Tag {
 }
 
 export type UnrefinedTags =
-  | RefTag
-  | GeneralTag
-  | Array<RefTag | GeneralTag>
-  | RefTag[]
-  | GeneralTag[]
-  | undefined
+  RefTag | GeneralTag | Array<RefTag | GeneralTag> | RefTag[] | GeneralTag[] | undefined
 
 export type RefinedTags = Tag | Tag[] | undefined
 
@@ -81,7 +76,4 @@ type TagRefInputProps = ObjectInputProps<Tag, TagRefSchema>
 type TagRefArrayInputProps = ArrayOfObjectsInputProps<Tag, TagArraySchema>
 
 export type TagsInputProps =
-  | TagInputProps
-  | TagArrayInputProps
-  | TagRefInputProps
-  | TagRefArrayInputProps
+  TagInputProps | TagArrayInputProps | TagRefInputProps | TagRefArrayInputProps
