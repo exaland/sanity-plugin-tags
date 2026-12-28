@@ -17,20 +17,12 @@ interface UseLoadingInput {
  */
 export const useLoading = ({
   initialLoadingOptions = {},
-  initialState = true,
+  initialState = false,
 }: UseLoadingInput): [boolean, LoadingOptions, (properties: LoadingOptions) => void] => {
   const [loadingOptions, setLoadingOptions] = React.useState(initialLoadingOptions)
-  const [isLoading, setIsLoading] = React.useState(initialState)
-
-  React.useMemo(() => {
-    let loaded = false
-    if (Object.keys(loadingOptions).length) {
-      for (const option in loadingOptions) {
-        if (loadingOptions[option]) loaded = true
-      }
-    }
-    setIsLoading(loaded)
-  }, [loadingOptions])
+  const isLoading = Object.keys(loadingOptions).length
+    ? Object.values(loadingOptions).some(Boolean)
+    : initialState
 
   const setLoadOption = React.useCallback((properties: LoadingOptions) => {
     setLoadingOptions((oldValue) => {
@@ -54,16 +46,17 @@ interface UseOptionsInput {
 export const useOptions = ({
   initialState = [],
 }: UseOptionsInput): [Tag[], Options, (properties: Options) => void] => {
-  const [options, setOptions] = React.useState(initialState)
+  const [initialOptions] = React.useState(initialState)
   const [groupOptions, setGroupOptions] = React.useState({} as Options)
 
-  React.useMemo(() => {
+  const options = React.useMemo(() => {
+    if (!Object.keys(groupOptions).length) return initialOptions
     const opts: Tag[] = []
     for (const group in groupOptions) {
       if (Array.isArray(groupOptions[group])) opts.push(...groupOptions[group])
     }
-    setOptions(filterUniqueTags(opts))
-  }, [groupOptions])
+    return filterUniqueTags(opts)
+  }, [groupOptions, initialOptions])
 
   const setTagOption = React.useCallback((properties: Options) => {
     setGroupOptions((oldValue) => ({...oldValue, ...properties}))

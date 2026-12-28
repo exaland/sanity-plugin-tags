@@ -260,8 +260,6 @@ If you want to override React Select's components see [Parts](#parts) for more i
 }
 ```
 
-## Develop & test
-
 ## Requirements
 
 - **Node.js**: >= 22.12
